@@ -53,11 +53,30 @@ git reset --hard "origin/${BRANCH}"
 # independent and no-ops if missing (or before cms-content exists at all).
 # NOTE: this list must mirror the tracked `paths` in config/statamic/git.php
 # (content-only) — anything the CP commits but the deploy doesn't overlay is lost.
+#
+# Only what the CP changed. cms-content is the CP's commit on top of the commit
+# it was deployed from, so it also holds every file the CP never touched, as it
+# was at the last save. Checking out whole paths put that old state back over
+# anything merged to main since (Frissel demo, 6 Dec 2026). So: take the commit
+# cms-content and main share, and restore only the files the CP changed or
+# deleted since then. A file changed on both sides keeps the CP's version.
+# Without a common commit, fall back to restoring whole paths, as before.
+# Mirrors buildContentOverlayCommands in the platform's cms-provisioner.ts.
+CONTENT_PATHS="content users resources/forms resources/users resources/preferences.yaml storage/forms public/assets"
 if git rev-parse --verify -q "origin/${CONTENT_BRANCH}" >/dev/null; then
-  for p in content users resources/forms resources/users resources/preferences.yaml storage/forms public/assets; do
-    git checkout "origin/${CONTENT_BRANCH}" -- "$p" 2>/dev/null \
-      && echo "→ overlaid ${p} from ${CONTENT_BRANCH}" || true
-  done
+  if base=$(git merge-base HEAD "origin/${CONTENT_BRANCH}" 2>/dev/null); then
+    # shellcheck disable=SC2086  # CONTENT_PATHS is a list on purpose
+    git -c core.quotePath=false diff --no-renames --name-only --diff-filter=d "$base" "origin/${CONTENT_BRANCH}" -- $CONTENT_PATHS \
+      | while IFS= read -r f; do git checkout "origin/${CONTENT_BRANCH}" -- "$f" && echo "→ restored ${f} from ${CONTENT_BRANCH}" || true; done
+    # shellcheck disable=SC2086
+    git -c core.quotePath=false diff --no-renames --name-only --diff-filter=D "$base" "origin/${CONTENT_BRANCH}" -- $CONTENT_PATHS \
+      | while IFS= read -r f; do git rm -q --ignore-unmatch -- "$f" && echo "→ removed ${f} (deleted in the CP)" || true; done
+  else
+    for p in $CONTENT_PATHS; do
+      git checkout "origin/${CONTENT_BRANCH}" -- "$p" 2>/dev/null \
+        && echo "→ overlaid ${p} from ${CONTENT_BRANCH} (no common commit with main)" || true
+    done
+  fi
 else
   echo "→ no ${CONTENT_BRANCH} branch yet (using main's content)"
 fi
