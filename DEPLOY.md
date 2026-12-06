@@ -25,7 +25,7 @@ The fix:
 |---|---|---|
 | CP must not version platform code | `paths` = **content + forms only** (no fieldsets/blueprints/addons) | `config/statamic/git.php` |
 | CP must not write `main` | CP pushes to a **disposable `cms-content` branch**; built-in push hardcoded `false` | `config/statamic/git.php` |
-| Deploy must serve CP content without merging into `main` | `reset --hard origin/main`, then **overlay** content paths from `cms-content` | `deploy.sh` |
+| Deploy must serve CP content without merging into `main` | `reset --hard origin/main`, then **overlay** from `cms-content` only the files the CP changed since the commit it shares with `main` | `deploy.sh` |
 
 `main` is now written **only by PRs** (platform code *and* any reviewed content).
 The platform-managed `resources/fieldsets`, `resources/blueprints`, `resources/views`
@@ -37,6 +37,23 @@ dev machine** and commit the result; they bake into the image.
 > whenever the platform was briefly unreachable (the "Fetching build manifest…" hang).
 > Fieldsets are committed to the repo instead. To refresh them: run `mc:sync` locally,
 > commit, open a PR, redeploy.
+
+### What the overlay restores
+
+`cms-content` is the CP's commit on top of the commit it was deployed from, so it
+also holds every file the CP never touched, as it was at the last save. Restoring
+whole paths from it put that old state back over everything merged to `main` since
+(Frissel demo, 6 Dec 2026: one CP save on the template's content, then every later
+content PR lost to it on the next deploy).
+
+So the deploy takes `git merge-base HEAD origin/cms-content` and restores only the
+files the CP changed or deleted since that commit. Everything else comes from
+`main`. A file changed on both sides keeps the CP's version, so an editor's work is
+never lost. Without a common commit it falls back to restoring whole paths.
+
+The Ploi Cloud build of a provisioned tenant runs the same steps
+(`buildContentOverlayCommands` in the platform's `lib/provisioning/cms-provisioner.ts`);
+keep the two in step.
 
 ## One-time setup (Jasper)
 
