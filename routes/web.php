@@ -6,6 +6,8 @@ use Statamic\Facades\Entry;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 
 // NOTE: The Live Preview bridge routes (/mc-live-preview + /mc-live-preview-data)
 // now ship with the mister-chameleon/statamic addon (registered in its
@@ -77,6 +79,18 @@ Route::post('/api/collections/{col}/entries', function (Request $request, string
             ? Str::slug($body['key'], '-')
             : Str::slug($body['title'] ?? ('entry-' . time()), '-'));
 
+    // One write per entry at a time. Two runs that wrote the same new page at
+    // the same moment both found nothing and both created it, so a page ended
+    // up three times (Mister Chameleon, 6 Dec 2026). The lock makes the second
+    // writer wait, then find the entry the first one made, and update it.
+    $lock = Cache::lock('mc-write:' . $collection . ':' . $slug, 30);
+    try {
+        $lock->block(15);
+    } catch (LockTimeoutException $e) {
+        return response()->json(['error' => 'This entry is being written, try again'], 409);
+    }
+
+    try {
     // Check whether an entry with this slug already exists (PHP filter because
     // Stache does not support ->where('slug', ...) reliably on custom fields).
     $all      = Entry::query()->where('collection', $collection)->get();
@@ -96,6 +110,9 @@ Route::post('/api/collections/{col}/entries', function (Request $request, string
         $entry  = Entry::make()->collection($collection)->slug($slug)->data($data);
         $entry->save();
         $status = 201;
+    }
+    } finally {
+        $lock->release();
     }
 
     $raw = $entry->data()->all();
