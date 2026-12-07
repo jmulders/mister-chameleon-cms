@@ -1,7 +1,7 @@
 nl:
   name: Nederlands
   locale: nl_NL
-  url: 'https://www.steunles.nl'
+  url: 'https://www.example.nl'
   attributes:
     showSite: 'true'
 en-gb:
