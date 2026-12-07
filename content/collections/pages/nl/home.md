@@ -14,15 +14,6 @@ page_blocks:
     variant_key: hero_default
     is_active: true
     enabled: true
-  - id: 3siDRco3FuEmNACXISLM3
-    title: 'Online steunles: even goed als steunles aan huis?'
-    video_source: youtube
-    video_id: ksaKvMCyWRo
-    video_autoplay: true
-    video_loop: false
-    variant: contained
-    type: video
-    enabled: true
   - id: ctx_proof
     type: context_slot
     slot_type: proof
