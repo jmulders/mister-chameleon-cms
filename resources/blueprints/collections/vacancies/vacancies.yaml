@@ -26,6 +26,27 @@ tabs:
               type: date
               display: Closing date
               instructions: Application deadline. Vacancy is automatically hidden from listings after this date.
+          - handle: salary_min
+            field:
+              type: integer
+              display: Salary from (EUR)
+              instructions: Lowest salary, for Google for Jobs. Leave empty when not public.
+              width: 33
+          - handle: salary_max
+            field:
+              type: integer
+              display: Salary up to (EUR)
+              width: 33
+          - handle: salary_period
+            field:
+              type: select
+              display: Per
+              width: 33
+              default: MONTH
+              options:
+                HOUR: hour
+                MONTH: month
+                YEAR: year
   taxonomy:
     display: Taxonomy
     sections:

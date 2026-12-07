@@ -99,6 +99,78 @@ fields:
       instructions: 'General contact phone shown in the footer.'
       width: 50
   -
+    handle: business_type
+    field:
+      type: select
+      display: 'Business type'
+      instructions: 'For search engines (schema.org). Empty: a local business when an address is set, otherwise an organisation.'
+      clearable: true
+      width: 50
+      options:
+        LocalBusiness: 'Local business (general)'
+        Organization: 'Organisation without a public address'
+        ProfessionalService: 'Professional service'
+        HomeAndConstructionBusiness: 'Home and construction'
+        GeneralContractor: 'General contractor'
+        HVACBusiness: 'HVAC (cooling, heating, ventilation)'
+        Plumber: 'Plumber'
+        Electrician: 'Electrician'
+        RoofingContractor: 'Roofer'
+        AutoRepair: 'Car repair'
+        Store: 'Store'
+        Restaurant: 'Restaurant'
+        Hotel: 'Hotel'
+        Dentist: 'Dentist'
+        Physician: 'Physician'
+        Physiotherapy: 'Physiotherapy'
+        HairSalon: 'Hair salon'
+        ExerciseGym: 'Gym'
+        LegalService: 'Legal service'
+        AccountingService: 'Accounting'
+        FinancialService: 'Financial service'
+        InsuranceAgency: 'Insurance'
+        RealEstateAgent: 'Real estate agent'
+        EmploymentAgency: 'Employment agency'
+        ChildCare: 'Child care'
+        EducationalOrganization: 'Education'
+        NGO: 'Foundation or association'
+  -
+    handle: opening_hours
+    field:
+      type: grid
+      display: 'Opening hours'
+      instructions: 'For search engines. One row per time slot, for example Monday to Friday 09:00 to 17:30.'
+      add_row: 'Add time slot'
+      fields:
+        -
+          handle: days
+          field:
+            type: checkboxes
+            display: Days
+            inline: true
+            options:
+              monday: Monday
+              tuesday: Tuesday
+              wednesday: Wednesday
+              thursday: Thursday
+              friday: Friday
+              saturday: Saturday
+              sunday: Sunday
+        -
+          handle: opens
+          field:
+            type: text
+            display: Opens
+            placeholder: '09:00'
+            width: 50
+        -
+          handle: closes
+          field:
+            type: text
+            display: Closes
+            placeholder: '17:30'
+            width: 50
+  -
     handle: support_email
     field:
       type: text
