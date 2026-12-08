@@ -57,6 +57,20 @@ fields:
       type: text
       display: 'Logo Dark Alt Text'
 
+  -
+    handle: favicon
+    field:
+      type: assets
+      display: 'Favicon'
+      instructions: 'The icon in the browser tab and in search results. A square SVG or PNG (at least 96 by 96). Leave empty to use the platform icon.'
+      max_files: 1
+      container: assets
+      restrict: false
+      allowed_extensions:
+        - svg
+        - png
+        - ico
+
   # ── Address ───────────────────────────────────────────────────────────────────
   -
     handle: address_street

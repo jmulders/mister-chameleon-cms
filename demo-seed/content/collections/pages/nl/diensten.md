@@ -35,6 +35,7 @@ page_blocks:
         body: 'Een korte training zodat je redactie zelfstandig verder kan, en een aanspreekpunt als je vastloopt.'
   - id: demo-diensten-stappen
     type: process_steps
+    token_set: soft-cards
     enabled: true
     variant: default
     heading: 'Hoe we werken'
