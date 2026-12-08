@@ -30,39 +30,7 @@ tabs:
     display: Content
     sections:
       - fields:
-          - handle: page_blocks
-            field:
-              type: replicator
-              display: Content blocks
-              collapse: true
-              button_label: Add block
-              sets:
-                text_and_media:
-                  display: Text & Media
-                  sets:
-                    text_section:
-                      display: Text section
-                      fields:
-                        - import: mrc_text_section
-                    rich_text:
-                      display: Rich text
-                      fields:
-                        - import: mrc_rich_text
-                    image:
-                      display: Text + Image
-                      fields:
-                        - import: mrc_image_block
-                    quote_block:
-                      display: Quote
-                      fields:
-                        - import: mrc_quote_block
-                conversion_and_forms:
-                  display: Conversion
-                  sets:
-                    cta_section:
-                      display: CTA section
-                      fields:
-                        - import: mrc_cta_section
+          - import: mc_page_blocks
   seo:
     display: SEO
     sections:
