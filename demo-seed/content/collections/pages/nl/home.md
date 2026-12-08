@@ -37,6 +37,7 @@ page_blocks:
         body: 'Begin met een paar pagina''s en breid uit wanneer het nodig is. De structuur blijft gelijk.'
   - id: demo-home-stats
     type: stats
+    token_set: dark-section
     enabled: true
     heading: 'In het kort'
     items:
@@ -75,6 +76,7 @@ page_blocks:
         url: '#'
   - id: demo-home-testimonials
     type: testimonial_section
+    token_set: soft-cards
     enabled: true
     heading: 'Wat opdrachtgevers zeggen'
     items:

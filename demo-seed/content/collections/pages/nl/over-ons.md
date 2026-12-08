@@ -55,6 +55,7 @@ page_blocks:
       - placeholder-avatar-1.jpg
   - id: demo-over-tijdlijn
     type: timeline
+    token_set: soft-cards
     enabled: true
     variant: timeline_vertical
     heading: 'Ons verhaal'
@@ -74,6 +75,7 @@ page_blocks:
         description: 'Met Fatima erbij doen we ontwerp en bouw volledig in eigen huis.'
   - id: demo-over-stats
     type: stats
+    token_set: dark-section
     enabled: true
     heading: 'Acme in cijfers'
     items:
