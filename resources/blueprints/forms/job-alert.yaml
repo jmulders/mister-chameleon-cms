@@ -1,0 +1,12 @@
+title: 'Job alert'
+fields:
+  -
+    handle: email
+    field:
+      type: text
+      input_type: email
+      display: 'Email address'
+      required: true
+      validate:
+        - required
+        - email
