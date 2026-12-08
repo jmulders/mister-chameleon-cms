@@ -1,0 +1,30 @@
+title: 'Application'
+fields:
+  -
+    handle: name
+    field:
+      type: text
+      display: 'Your name'
+      required: true
+      validate:
+        - required
+  -
+    handle: email
+    field:
+      type: text
+      input_type: email
+      display: 'Email address'
+      required: true
+      validate:
+        - required
+        - email
+  -
+    handle: phone
+    field:
+      type: text
+      display: 'Phone number'
+  -
+    handle: message
+    field:
+      type: textarea
+      display: 'Motivation'
