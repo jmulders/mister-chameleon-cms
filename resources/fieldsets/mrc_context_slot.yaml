@@ -12,13 +12,31 @@ fields:
         feature: 'Features'
         conversion: 'Conversion'
         notification: 'Notification'
+        highlight: 'Highlight'
+        form: 'Form'
       validate: required
+  -
+    handle: form_type
+    field:
+      type: select
+      display: 'Form type'
+      instructions: 'Which form this slot shows. Only used for the Form slot type.'
+      options:
+        contact: 'Contact'
+        application: 'Application'
+        appointment: 'Appointment'
+      if:
+        slot_type: 'equals form'
+      validate:
+        - 'required_if:slot_type,form'
   -
     handle: variant_key
     field:
       type: text
       display: 'Default Variant'
       instructions: 'Variant key shown when no personalisation rule matches (e.g. hero_default). The platform may override this at runtime.'
+      unless:
+        slot_type: 'equals form'
   -
     handle: is_active
     field:
